@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="500"
+   height="500"
+   viewBox="0 0 20 20"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="new-svgrepo-com.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#111111"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.52120605"
+     inkscape:cx="104.56517"
+     inkscape:cy="505.55821"
+     inkscape:window-width="1920"
+     inkscape:window-height="1126"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1"
+     showguides="false" />
+  <title
+     id="title1">new</title>
+  <path
+     fill="currentColor"
+     fill-rule="evenodd"
+     d="m 7.3662497,14.3875 -3.3575,2.033125 c -0.3056249,0.1425 -0.5806249,-0.1525 -0.4381249,-0.43875 l 2.0324999,-3.36 z M 13.274375,4.51375 15.485,6.695 8.4599997,13.724375 6.2649997,11.5275 Z M 15.485,2.301875 a 0.62062499,0.620625 0 0 1 0.87875,0 l 1.316875,1.3175 a 0.62187499,0.621875 0 0 1 0,0.87875 L 16.36375,5.81625 14.199375,3.5875 Z M 5.0687497,11.2925 2.3812498,16.733125 c -0.225625,0.613125 0.264375,1.161875 0.876875,0.8775 L 8.6949997,14.92125 c 0.234375,-0.04563 0.461875,-0.136875 0.643125,-0.318125 L 18.9975,4.936875 a 1.24375,1.24375 0 0 0 0,-1.756875 l -2.195,-2.196875 a 1.241875,1.241875 0 0 0 -1.75625,0 L 5.3868747,10.64875 c -0.181875,0.181875 -0.271875,0.409375 -0.318125,0.64375 M 18.75,7.5 v 10 c 0,0.686875 -0.67875,1.2575 -1.364375,1.2575 H 2.4837498 A 1.24375,1.24375 0 0 1 1.2418748,17.514375 V 2.603125 C 1.2418748,1.91625 1.8137498,1.25 2.4999998,1.25 H 12.5 V 0 H 2.4999998 C 1.1287498,0 -1.8870297e-7,1.230625 -1.8870297e-7,2.603125 v 14.91125 A 2.484375,2.484375 0 0 0 2.4837498,20 H 17.385625 c 1.371875,0 2.614374,-1.1275 2.614374,-2.5 v -10 z"
+     id="path1"
+     style="stroke-width:0.625" />
+  <metadata
+     id="metadata1">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>new</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>
