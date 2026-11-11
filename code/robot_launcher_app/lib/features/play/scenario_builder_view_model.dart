@@ -36,6 +36,22 @@ class ScenarioBuilderViewModel extends ChangeNotifier {
     if (zone != null) _shots[shotIndex].zone = zone;
     if (spin != null) _shots[shotIndex].spin = spin;
     if (delay != null) _shots[shotIndex].delay = delay;
+    if (delay != null || zone != null || spin != null) notifyListeners();
+  }
+
+  void deleteShot() {
+    if (_shots.isEmpty) return;
+
+    _shots.removeAt(_shotIndex);
+
+    if (_shots.isEmpty) {
+      _shots.add(ScenarioShot());
+      _shotIndex = 0;
+    } else if (_shotIndex >= _shots.length) {
+      _shotIndex = _shots.length - 1;
+    }
+
+    notifyListeners();
   }
 
   int get shotIndex => _shotIndex;
