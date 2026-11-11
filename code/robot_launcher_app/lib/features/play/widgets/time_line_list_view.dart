@@ -2,61 +2,51 @@ import 'package:flutter/material.dart';
 import 'package:robot_launcher_app/features/play/scenario_builder_view_model.dart';
 import 'package:robot_launcher_app/shared/constants/themes.dart';
 import 'package:robot_launcher_app/shared/widgets/buttons.dart';
-import 'package:robot_launcher_app/shared/widgets/card.dart';
 import 'package:robot_launcher_app/shared/widgets/texts.dart';
 
 class TimeLineListView extends StatefulWidget {
-  const TimeLineListView({super.key});
+  const TimeLineListView({super.key, required this.viewModel});
+  final ScenarioBuilderViewModel viewModel;
 
   @override
   State<StatefulWidget> createState() => _TimeLineListViewState();
 }
 
 class _TimeLineListViewState extends State<TimeLineListView> {
-  late ScenarioBuilderViewModel scenarioBuilderViewModel;
-
-  @override
-  void initState() {
-    scenarioBuilderViewModel = ScenarioBuilderViewModel();
-    super.initState();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Column(
-        mainAxisSize: .min,
-        children: [
-          TitleText('Time Line'),
-          SizedBox(
-            height: 60,
-            child: ListView.builder(
-              scrollDirection: .horizontal,
-              itemCount: scenarioBuilderViewModel.shotsCount,
-              itemBuilder: (context, index) {
-                return Row(
-                  mainAxisSize: .min,
-                  children: [
-                    TimeLineEntry(
-                      shot: scenarioBuilderViewModel.shots[index],
-                      isSelected: index == scenarioBuilderViewModel.shotIndex,
-                      onSelect: () => setState(
-                        () => scenarioBuilderViewModel.changeIndex(index),
-                      ),
+      mainAxisSize: .min,
+      children: [
+        TitleText('Time Line'),
+        SizedBox(
+          height: 60,
+          child: ListView.builder(
+            scrollDirection: .horizontal,
+            itemCount: widget.viewModel.shotsCount,
+            itemBuilder: (context, index) {
+              return Row(
+                mainAxisSize: .min,
+                children: [
+                  TimeLineEntry(
+                    shot: widget.viewModel.shots[index],
+                    isSelected: index == widget.viewModel.shotIndex,
+                    onSelect: () =>
+                        setState(() => widget.viewModel.changeIndex(index)),
+                  ),
+                  if (index == widget.viewModel.shotsCount - 1)
+                    WhiteBobble(
+                      firstDesc: 'New',
+                      secondDesc: "+",
+                      onPressed: () =>
+                          setState(() => widget.viewModel.addNewShotToEnd()),
                     ),
-                    if (index == scenarioBuilderViewModel.shotsCount - 1)
-                      WhiteBobble(
-                        firstDesc: 'New',
-                        secondDesc: "+",
-                        onPressed: () => setState(
-                          () => scenarioBuilderViewModel.addNewShotToEnd(),
-                        ),
-                      ),
-                  ],
-                );
-              },
-            ),
+                ],
+              );
+            },
           ),
-        ],
+        ),
+      ],
     );
   }
 }
