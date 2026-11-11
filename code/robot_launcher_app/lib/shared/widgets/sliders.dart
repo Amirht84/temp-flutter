@@ -15,6 +15,8 @@ class FlexibleSlider extends StatefulWidget {
     this.isDisabled = false,
     this.unit = "",
     this.mode = .normal,
+    this.value,
+    this.onChanged,
   });
 
   final double minValue;
@@ -25,6 +27,8 @@ class FlexibleSlider extends StatefulWidget {
   final bool isDisabled;
   final ValueChanged<double> onChangedEnd;
   final Mode mode;
+  final double? value;
+  final ValueChanged<double>? onChanged;
 
   @override
   State<FlexibleSlider> createState() => _FlexibleSliderState();
@@ -35,11 +39,12 @@ class _FlexibleSliderState extends State<FlexibleSlider> {
   @override
   void initState() {
     super.initState();
-    value = widget.minValue;
+    value = widget.value ?? widget.minValue;
   }
 
   @override
   Widget build(BuildContext context) {
+    value = widget.value ?? value;
     final slider = _Slider(
       minValue: widget.minValue,
       maxValue: widget.maxValue,
@@ -49,6 +54,7 @@ class _FlexibleSliderState extends State<FlexibleSlider> {
         setState(() {
           value = newValue;
         });
+        if(value != null) widget.onChanged!.call(value);
       },
       isDisabled: widget.isDisabled,
       onChangedEnd: widget.onChangedEnd,
