@@ -21,7 +21,6 @@ dependencies:
   tennis_court:
     path: ../tennis_court
 
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
