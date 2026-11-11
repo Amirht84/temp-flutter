@@ -48,7 +48,7 @@ class _ManualPageState extends State<ManualPage> {
             isDisabled: widget.isDisabled,
           );
 
-    return Padding(
+    return SingleChildScrollView(child: Padding(
       padding: EdgeInsets.all(Dimensions.bodyPadding),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -58,7 +58,8 @@ class _ManualPageState extends State<ManualPage> {
             isDisabled: isDisabled,
           ),
           EmptyDivider(),
-          Expanded(
+          SizedBox(
+            height: 200, 
             child: RotaryCard(
               manualViewModel: _manualViewModel,
               isDisabled: isDisabled,
@@ -74,6 +75,6 @@ class _ManualPageState extends State<ManualPage> {
           stopButton,
         ],
       ),
-    );
+    ));
   }
 }
