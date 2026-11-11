@@ -304,7 +304,7 @@ class _ActionButton extends StatelessWidget {
 
 const double bobbleVerticalPadding = 5;
 const double bobbleHorizonPadding = 5;
-
+const double bobbleFontSize = 12.5;
 class _BobbleContext extends StatelessWidget {
   const _BobbleContext({
     required this.firstDesc,
@@ -328,11 +328,11 @@ class _BobbleContext extends StatelessWidget {
         children: [
           Text(
             firstDesc,
-            style: TextStyle(color: contextColor, fontWeight: .bold),
+            style: TextStyle(color: contextColor, fontWeight: .bold, fontSize: bobbleFontSize),
           ),
           Text(
             secondDesc,
-            style: TextStyle(color: contextColor, fontWeight: .bold),
+            style: TextStyle(color: contextColor, fontWeight: .bold, fontSize: bobbleFontSize),
           ),
         ],
       ),
