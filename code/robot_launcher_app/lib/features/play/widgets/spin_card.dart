@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:robot_launcher_app/features/play/scenario_builder_view_model.dart';
 import 'package:robot_launcher_app/shared/constants/assets.dart';
 import 'package:robot_launcher_app/shared/widgets/buttons.dart';
 import 'package:robot_launcher_app/shared/widgets/card.dart';
@@ -23,25 +24,22 @@ enum SpinType {
 }
 
 class SpinCard extends StatefulWidget {
-  const SpinCard({super.key, this.isDisabled = false});
+  const SpinCard({
+    super.key,
+    this.isDisabled = false,
+    required this.viewModel,
+  });
   final bool isDisabled;
+  final ScenarioBuilderViewModel viewModel;
   @override
   State<StatefulWidget> createState() => _SpinCardState();
 }
 
 class _SpinCardState extends State<SpinCard> {
-  late SpinType selectedSpin;
-
-  @override
-  void initState() {
-    selectedSpin = .flat;
-    super.initState();
-  }
-
   void _onToggle(SpinType spin) {
     setState(() {
-      if (selectedSpin != spin) {
-        selectedSpin = spin;
+      if (widget.viewModel.shot.spin != spin) {
+        widget.viewModel.editShot(spin: spin);
       }
     });
   }
@@ -58,7 +56,7 @@ class _SpinCardState extends State<SpinCard> {
             children: [
               _SelectionButton(
                 text: "Flat",
-                isSelected: selectedSpin == .flat,
+                isSelected: widget.viewModel.shot.spin == .flat,
                 onToggleSelection: _onToggle,
                 spin: .flat,
                 iconPath: AppAssets.flat,
@@ -67,7 +65,7 @@ class _SpinCardState extends State<SpinCard> {
               EmptyDivider(isVertical: true),
               _SelectionButton(
                 text: "TopSpin",
-                isSelected: selectedSpin == .topSpin,
+                isSelected: widget.viewModel.shot.spin == .topSpin,
                 onToggleSelection: _onToggle,
                 spin: .topSpin,
                 iconPath: AppAssets.topSpin,
@@ -76,7 +74,7 @@ class _SpinCardState extends State<SpinCard> {
               EmptyDivider(isVertical: true),
               _SelectionButton(
                 text: "Slice",
-                isSelected: selectedSpin == .slice,
+                isSelected: widget.viewModel.shot.spin == .slice,
                 onToggleSelection: _onToggle,
                 spin: .slice,
                 iconPath: AppAssets.slice,
@@ -85,7 +83,7 @@ class _SpinCardState extends State<SpinCard> {
               EmptyDivider(isVertical: true),
               _SelectionButton(
                 text: "Kick",
-                isSelected: selectedSpin == .kick,
+                isSelected: widget.viewModel.shot.spin == .kick,
                 onToggleSelection: _onToggle,
                 spin: .kick,
                 iconPath: AppAssets.kick,
