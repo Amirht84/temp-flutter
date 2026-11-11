@@ -11,11 +11,13 @@ class TennisCourt extends StatelessWidget {
     this.colors = const TennisCourtColors(),
     this.padding = const EdgeInsets.all(0),
     this.borderRadius = BorderRadius.zero,
+    this.selectedId,
   });
   final ValueChanged<int?>? onToggleSelection;
   final TennisCourtColors colors;
   final EdgeInsets padding;
   final BorderRadius borderRadius;
+  final int? selectedId;
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -31,7 +33,7 @@ class TennisCourt extends StatelessWidget {
               size: Size(constraints.maxWidth, constraints.maxHeight),
               painter: TennisCourtPainter(colors: colors, layout: layout, borderRadius: borderRadius),
             ),
-            _GridPack(layout: layout, onToggleSelection: onToggleSelection, colors: colors),
+            _GridPack(layout: layout, onToggleSelection: onToggleSelection, selectedId: selectedId,colors: colors),
           ],
         );
       },
@@ -40,25 +42,18 @@ class TennisCourt extends StatelessWidget {
 }
 
 class _GridPack extends StatefulWidget {
-  const _GridPack({required this.layout, this.onToggleSelection, required this.colors});
+  const _GridPack({required this.layout, this.onToggleSelection, required this.colors, required this.selectedId});
   final ValueChanged<int?>? onToggleSelection;
   final TennisCourtLayout layout;
   final TennisCourtColors colors;
+  final int? selectedId;
   @override
   State<StatefulWidget> createState() => _GridPackState();
 }
 
 class _GridPackState extends State<_GridPack> {
-  int? _selectedId;
   void _onToggle(int? value) {
-    setState(() => _selectedId = value);
     widget.onToggleSelection!.call(value);
-  }
-  
-  @override
-  void initState() {
-    _selectedId = null;
-    super.initState();
   }
 
   @override
@@ -75,7 +70,7 @@ class _GridPackState extends State<_GridPack> {
           ],
           colors: widget.colors,
           onToggle: widget.onToggleSelection != null ? _onToggle : null,
-          selectedId: _selectedId,
+          selectedId: widget.selectedId,
         ),
         Grid(
           cols: 1,
@@ -88,7 +83,7 @@ class _GridPackState extends State<_GridPack> {
           ],
           colors: widget.colors,
           onToggle: widget.onToggleSelection != null ? _onToggle : null,
-          selectedId: _selectedId,
+          selectedId: widget.selectedId,
         ),
         Grid(
           cols: 1,
@@ -101,7 +96,7 @@ class _GridPackState extends State<_GridPack> {
           ],
           colors: widget.colors,
           onToggle: widget.onToggleSelection != null ? _onToggle : null,
-          selectedId: _selectedId,
+          selectedId: widget.selectedId,
         ),
         Grid(
           cols: 2,
@@ -112,7 +107,7 @@ class _GridPackState extends State<_GridPack> {
           ],
           colors: widget.colors,
           onToggle: widget.onToggleSelection != null ? _onToggle : null,
-          selectedId: _selectedId,
+          selectedId: widget.selectedId,
         ),
         Grid(
           cols: 2,
@@ -123,7 +118,7 @@ class _GridPackState extends State<_GridPack> {
           ],
           colors: widget.colors,
           onToggle: widget.onToggleSelection != null ? _onToggle : null,
-          selectedId: _selectedId,
+          selectedId: widget.selectedId,
         ),
       ],
     );
