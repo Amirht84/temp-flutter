@@ -45,7 +45,7 @@ abstract final class Dimensions {
   ////////////BUTTONS////////////
   static const double buttonCurve = 14.0;
   static const double buttonNormalFontSize = 18.0;
-  static const double buttonSelectionFontSize = 10.0;
+  static const double buttonSelectionFontSize = 10;
   static const double buttonContextSize = 125.0;
   static const double buttonNormalHeight = 50.0;
   static const double buttonSelectionHeight = 70.0;
