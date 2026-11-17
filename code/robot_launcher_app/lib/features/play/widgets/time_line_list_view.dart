@@ -29,7 +29,7 @@ class _TimeLineListViewState extends State<TimeLineListView> {
                 mainAxisSize: .min,
                 children: [
                   TimeLineEntry(
-                    shot: widget.viewModel.shots[index],
+                    shot: widget.viewModel.shots[index] as AutoShot,
                     isSelected: index == widget.viewModel.shotIndex,
                     onSelect: () =>
                         setState(() => widget.viewModel.changeIndex(index)),
@@ -58,7 +58,7 @@ class TimeLineEntry extends StatelessWidget {
     required this.isSelected,
     required this.onSelect,
   });
-  final ScenarioShot shot;
+  final AutoShot shot;
   final bool isSelected;
   final VoidCallback onSelect;
 

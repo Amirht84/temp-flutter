@@ -12,11 +12,13 @@ class TennisCourtCard extends StatelessWidget {
   });
   final ScenarioBuilderViewModel viewModel;
   final bool isDisabled;
+  AutoShot get _shot => viewModel.shot as AutoShot;
   @override
   Widget build(BuildContext context) {
+
     return AppCard(
       child: TennisCourt(
-        selectedId: viewModel.shot.zone,
+        selectedId: _shot.zone,
         padding: EdgeInsets.all(15),
         borderRadius: BorderRadius.circular(Dimensions.circularRadius),
         colors: isDisabled
@@ -27,7 +29,7 @@ class TennisCourtCard extends StatelessWidget {
             : TennisCourtColors(),
         onToggleSelection: isDisabled
             ? null
-            : (zone) => viewModel.editShot(zone: zone),
+            : (zone) => viewModel.editAutoShot(zone: zone),
       ),
     );
   }

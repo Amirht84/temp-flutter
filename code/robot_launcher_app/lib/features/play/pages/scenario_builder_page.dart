@@ -102,9 +102,18 @@ class _ScenarioBuilderPageState extends State<ScenarioBuilderPage> {
                               icon: Icons.build,
                               onPressed: () =>
                                   _onTabPressed(Position.right),
-                              child: const Center(
-                                child: Text('gadgets will be here'),
-                              ),
+                              child: Padding( 
+                                padding: EdgeInsetsGeometry.symmetric(vertical: 30),
+                                child: Column(
+                                children: [
+                                  
+                                  WhiteButton(
+                                  text: 'Manual Shot',
+                                  onPressed: () {},
+                                ),
+                                Expanded(child: Center( child:Text('more gadgets will be here'),))
+                                ]
+                              ),)
                             ),
                           ),
                           Positioned(

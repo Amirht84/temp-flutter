@@ -36,10 +36,12 @@ class SpinCard extends StatefulWidget {
 }
 
 class _SpinCardState extends State<SpinCard> {
+  AutoShot get _shot => widget.viewModel.shot as AutoShot;
   void _onToggle(SpinType spin) {
     setState(() {
-      if (widget.viewModel.shot.spin != spin) {
-        widget.viewModel.editShot(spin: spin);
+
+      if (_shot.spin != spin) {
+        widget.viewModel.editAutoShot(spin: spin);
       }
     });
   }
@@ -56,7 +58,7 @@ class _SpinCardState extends State<SpinCard> {
             children: [
               _SelectionButton(
                 text: "Flat",
-                isSelected: widget.viewModel.shot.spin == .flat,
+                isSelected: _shot.spin == .flat,
                 onToggleSelection: _onToggle,
                 spin: .flat,
                 iconPath: AppAssets.flat,
@@ -65,7 +67,7 @@ class _SpinCardState extends State<SpinCard> {
               EmptyDivider(isVertical: true),
               _SelectionButton(
                 text: "TopSpin",
-                isSelected: widget.viewModel.shot.spin == .topSpin,
+                isSelected: _shot.spin == .topSpin,
                 onToggleSelection: _onToggle,
                 spin: .topSpin,
                 iconPath: AppAssets.topSpin,
@@ -74,7 +76,7 @@ class _SpinCardState extends State<SpinCard> {
               EmptyDivider(isVertical: true),
               _SelectionButton(
                 text: "Slice",
-                isSelected: widget.viewModel.shot.spin == .slice,
+                isSelected: _shot.spin == .slice,
                 onToggleSelection: _onToggle,
                 spin: .slice,
                 iconPath: AppAssets.slice,
@@ -83,7 +85,7 @@ class _SpinCardState extends State<SpinCard> {
               EmptyDivider(isVertical: true),
               _SelectionButton(
                 text: "Kick",
-                isSelected: widget.viewModel.shot.spin == .kick,
+                isSelected: _shot.spin == .kick,
                 onToggleSelection: _onToggle,
                 spin: .kick,
                 iconPath: AppAssets.kick,

@@ -1,28 +1,55 @@
 import 'package:flutter/foundation.dart';
 import 'package:robot_launcher_app/features/play/widgets/spin_card.dart';
 
-class ScenarioShot {
-  ScenarioShot({this.zone = 1, this.spin = .flat, this.delay = 2});
+abstract class ScenarioShot {
+  ScenarioShot({this.delay = 2});
+
+  int delay;
+}
+
+class AutoShot extends ScenarioShot {
+  AutoShot({
+    super.delay,
+    this.zone = 1,
+    this.spin = SpinType.flat,
+  });
+
   int zone;
   SpinType spin;
-  int delay;
+}
+
+class ManualShot extends ScenarioShot {
+  ManualShot({
+    super.delay,
+    this.position = 0,
+    this.speed = 0,
+  });
+  double position;
+  double speed;
+}
+
+enum ShotMode {
+  manual,
+  auto,
 }
 
 class ScenarioBuilderViewModel extends ChangeNotifier {
   ScenarioBuilderViewModel() {
+    _mode = .auto;
     _shotIndex = 0;
-    _shots = [ScenarioShot()];
+    _shots = [_newShot];
   }
   late List<ScenarioShot> _shots;
   late int _shotIndex;
+  late ShotMode _mode;
   void addNewShot() {
     _shotIndex += 1;
-    _shots.insert(_shotIndex, ScenarioShot());
+    _shots.insert(_shotIndex, _newShot);
     notifyListeners();
   }
-
+  ScenarioShot get _newShot { return _mode == .manual ? ManualShot() : AutoShot();}
   void addNewShotToEnd() {
-    _shots.add(ScenarioShot());
+    _shots.add(_newShot);
     _shotIndex = _shots.length - 1;
     notifyListeners();
   }
@@ -32,11 +59,19 @@ class ScenarioBuilderViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void editShot({int? zone, SpinType? spin, int? delay}) {
-    if (zone != null) _shots[shotIndex].zone = zone;
-    if (spin != null) _shots[shotIndex].spin = spin;
-    if (delay != null) _shots[shotIndex].delay = delay;
-    if (delay != null || zone != null || spin != null) notifyListeners();
+  void editAutoShot({int? zone, SpinType? spin, int? delay}) {
+    final shot = _shots[shotIndex] as AutoShot;
+
+    if (zone != null) shot.zone = zone;
+    if (spin != null) shot.spin = spin;
+    if (delay != null) shot.delay = delay;
+
+    if (zone != null || spin != null || delay != null) {
+      notifyListeners();
+    }
+  }
+  void editManualShot(){
+    final shot = _shots[shotIndex] as AutoShot;
   }
 
   void deleteShot() {
@@ -45,7 +80,7 @@ class ScenarioBuilderViewModel extends ChangeNotifier {
     _shots.removeAt(_shotIndex);
 
     if (_shots.isEmpty) {
-      _shots.add(ScenarioShot());
+      _shots.add(_newShot);
       _shotIndex = 0;
     } else if (_shotIndex >= _shots.length) {
       _shotIndex = _shots.length - 1;

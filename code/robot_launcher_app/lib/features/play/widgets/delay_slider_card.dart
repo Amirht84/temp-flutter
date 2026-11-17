@@ -47,7 +47,7 @@ class _DelaySliderCardState extends State<DelaySliderCard> {
               title: 'Delay',
               onChangedEnd: (delay) {
                 _value = delay;
-                widget.viewModel.editShot(delay: delay.toInt());},
+                widget.viewModel.editAutoShot(delay: delay.toInt());},
               mode: .titleHorizon,
               unit: 's',
               onChanged: (newValue) => setState(() => _value = newValue),
