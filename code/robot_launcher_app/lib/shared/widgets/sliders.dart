@@ -54,7 +54,7 @@ class _FlexibleSliderState extends State<FlexibleSlider> {
         setState(() {
           value = newValue;
         });
-        if(value != null) widget.onChanged!.call(value);
+        widget.onChanged!.call(value);
       },
       isDisabled: widget.isDisabled,
       onChangedEnd: widget.onChangedEnd,
