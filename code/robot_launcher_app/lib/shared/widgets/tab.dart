@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import 'package:robot_launcher_app/shared/constants/themes.dart';
@@ -8,6 +9,9 @@ const double horizontalPadding = 10;
 const double innerTabWidth = 200;
 const double outerTabWidth = 30;
 const double tabStrokeWidth = 1;
+
+// Shared group for all AppTab instances.
+final Object _tabGroupId = Object();
 
 enum Position { left, right }
 
@@ -20,87 +24,98 @@ class AppTab extends StatelessWidget {
     this.icon,
     this.child,
   });
+
   final Position position;
   final bool isSelected;
   final VoidCallback? onPressed;
   final IconData? icon;
   final Widget? child;
+
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsetsGeometry.symmetric(vertical: tabMargin),
-      child: SizedBox(
-        width: isSelected ? innerTabWidth + outerTabWidth : outerTabWidth,
-        child: Transform.flip(
-          flipX: position == .right,
-          child: Stack(
-            children: [
-              Positioned(
-                left: 0,
-                top: 0,
-                bottom: 0,
-                right: 0,
-                child: CustomPaint(
-                  painter: _TabPainter(
-                    strokeWidth: tabStrokeWidth,
-                    borderColor: Palet.border,
-                    isOpen: isSelected,
-                    color: Palet.cards,
-                    shadowColor: Palet.shadow,
-                    shadowOffset: Offset(2, 3),
-                    blurRadius: 4,
-                    innerWidth: innerTabWidth,
-                    outerWidth: outerTabWidth,
-                    curveFlex: 1,
-                    capsuleFlex: 2,
-                    firstCurveFactor: 0.1,
-                    secondCurveFactor: 0.1,
-                    curveAngle: 80,
-                    curveHeight: 80,
-                  ),
-                ),
-              ),
-              Positioned(
-                right: 5,
-                top: 0,
-                bottom: 0,
-                child: Transform.flip(
-                  flipX: position == .right,
-                  child: GestureDetector(
-                    onTap: onPressed,
-                    child: SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: Icon(size: 20, icon),
+    return TapRegion(
+      groupId: _tabGroupId,
+      onTapOutside: (_) {
+        if (isSelected) {
+          onPressed?.call();
+        }
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: tabMargin),
+        child: SizedBox(
+          width: isSelected
+              ? innerTabWidth + outerTabWidth
+              : outerTabWidth,
+          child: Transform.flip(
+            flipX: position == Position.right,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _TabPainter(
+                      strokeWidth: tabStrokeWidth,
+                      borderColor: Palet.border,
+                      isOpen: isSelected,
+                      color: Palet.cards,
+                      shadowColor: Palet.shadow,
+                      shadowOffset: const Offset(2, 3),
+                      blurRadius: 4,
+                      innerWidth: innerTabWidth,
+                      outerWidth: outerTabWidth,
+                      curveFlex: 1,
+                      capsuleFlex: 2,
+                      firstCurveFactor: 0.1,
+                      secondCurveFactor: 0.1,
+                      curveAngle: 80,
+                      curveHeight: 80,
                     ),
                   ),
                 ),
-              ),
-              Positioned(
-                right: outerTabWidth,
-                top: 0,
-                bottom: 0,
-                left: 0,
-                child: isSelected
-                    ? Transform.flip(
-                        flipX: position == .right,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: horizontalPadding,
-                            vertical: verticalPadding,
+
+                Positioned(
+                  right: 5,
+                  top: 0,
+                  bottom: 0,
+                  child: Transform.flip(
+                    flipX: position == Position.right,
+                    child: GestureDetector(
+                      onTap: onPressed,
+                      child: SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: Icon(size: 20, icon),
+                      ),
+                    ),
+                  ),
+                ),
+
+                Positioned(
+                  right: outerTabWidth,
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  child: isSelected
+                      ? Transform.flip(
+                          flipX: position == Position.right,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: horizontalPadding,
+                              vertical: verticalPadding,
+                            ),
+                            child: child ?? Container(),
                           ),
-                          child: child ?? Container(),
-                        ),
-                      )
-                    : Container(),
-              ),
-            ],
+                        )
+                      : Container(),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 }
+
 
 class _TabPainter extends CustomPainter {
   const _TabPainter({
