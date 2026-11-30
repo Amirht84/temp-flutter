@@ -5,26 +5,7 @@ import 'package:robot_launcher_app/shared/widgets/buttons.dart';
 import 'package:robot_launcher_app/shared/widgets/card.dart';
 import 'package:robot_launcher_app/shared/widgets/dividers.dart';
 import 'package:robot_launcher_app/shared/widgets/texts.dart';
-
-enum SpinType {
-  flat(0),
-  topSpin(1),
-  slice(2),
-  kick(3);
-
-  @override
-  String toString() {
-    return switch (this) {
-      .flat => 'Flat',
-      .topSpin => 'TopSpin',
-      .slice => 'Slice',
-      .kick => 'Kick',
-    };
-  }
-
-  final int value;
-  const SpinType(this.value);
-}
+import 'package:robot_launcher_app/features/play/scenario_model.dart';
 
 class SpinCard extends StatefulWidget {
   const SpinCard({super.key, this.isDisabled = false, required this.viewModel});

@@ -1,10 +1,7 @@
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:robot_launcher_app/features/play/play.dart';
-import 'package:robot_launcher_app/features/scenario/scenario.dart';
-import 'package:robot_launcher_app/features/smart/smart.dart';
 import 'widgets/app_bar_shell.dart';
-import 'package:robot_launcher_app/features/home/home.dart';
 import 'package:robot_launcher_app/features/manual/manual.dart';
 import 'package:robot_launcher_app/shared/constants/themes.dart';
 import 'widgets/bottom_navigation_bar_shell.dart';

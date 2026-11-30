@@ -5,6 +5,8 @@ import 'package:robot_launcher_app/shared/widgets/card.dart';
 import 'package:robot_launcher_app/shared/widgets/sliders.dart';
 import 'package:robot_launcher_app/shared/constants/dictie.dart';
 import 'package:robot_launcher_app/shared/widgets/dividers.dart';
+import 'package:robot_launcher_app/features/play/scenario_model.dart';
+
 
 class MotorsCard extends StatefulWidget {
   const MotorsCard({

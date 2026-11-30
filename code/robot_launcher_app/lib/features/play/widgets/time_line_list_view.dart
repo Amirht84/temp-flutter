@@ -3,6 +3,7 @@ import 'package:robot_launcher_app/features/play/scenario_builder_view_model.dar
 import 'package:robot_launcher_app/shared/constants/themes.dart';
 import 'package:robot_launcher_app/shared/widgets/buttons.dart';
 import 'package:robot_launcher_app/shared/widgets/texts.dart';
+import 'package:robot_launcher_app/features/play/scenario_model.dart';
 
 class TimeLineListView extends StatelessWidget {
   const TimeLineListView({

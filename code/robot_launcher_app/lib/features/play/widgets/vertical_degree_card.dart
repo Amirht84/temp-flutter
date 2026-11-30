@@ -4,6 +4,8 @@ import 'package:robot_launcher_app/features/play/scenario_builder_view_model.dar
 import 'package:robot_launcher_app/shared/constants/dictie.dart';
 import 'package:robot_launcher_app/shared/widgets/card.dart';
 import 'package:robot_launcher_app/shared/widgets/sliders.dart';
+import 'package:robot_launcher_app/features/play/scenario_model.dart';
+
 
 class VerticalDegreeCard extends StatefulWidget {
   const VerticalDegreeCard({
