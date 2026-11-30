@@ -1,0 +1,7 @@
+// go to ai mode when touching easy/medium/hard buttons
+// add random button for scenario
+
+
+// rewise timeline
+// change appbar design (better to omit and put in home)
+// omit scrolling views

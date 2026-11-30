@@ -35,8 +35,7 @@ class AppTab extends StatefulWidget {
   State<AppTab> createState() => _AppTabState();
 }
 
-class _AppTabState extends State<AppTab>
-    with SingleTickerProviderStateMixin {
+class _AppTabState extends State<AppTab> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _progress;
 
@@ -90,9 +89,7 @@ class _AppTabState extends State<AppTab>
           final progress = _progress.value;
 
           return Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: tabMargin,
-            ),
+            padding: const EdgeInsets.symmetric(vertical: tabMargin),
             child: SizedBox(
               width: outerTabWidth + innerTabWidth * progress,
               child: Transform.flip(
@@ -134,12 +131,7 @@ class _AppTabState extends State<AppTab>
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: widget.onPressed,
-                            child: Center(
-                              child: Icon(
-                                widget.icon,
-                                size: 20,
-                              ),
-                            ),
+                            child: Center(child: Icon(widget.icon, size: 20)),
                           ),
                         ),
                       ),
@@ -221,13 +213,11 @@ class _TabPainter extends CustomPainter {
   final double curveAngle;
 
   double get _capsuleWidth {
-    return capsuleFlex * outerTabWidth /
-        (capsuleFlex + curveFlex);
+    return capsuleFlex * outerTabWidth / (capsuleFlex + curveFlex);
   }
 
   double get _curveWidth {
-    return curveFlex * outerTabWidth /
-        (capsuleFlex + curveFlex);
+    return curveFlex * outerTabWidth / (capsuleFlex + curveFlex);
   }
 
   @override
@@ -255,10 +245,7 @@ class _TabPainter extends CustomPainter {
     final shadowPaint = Paint()
       ..color = shadowColor
       ..style = PaintingStyle.fill
-      ..maskFilter = MaskFilter.blur(
-        BlurStyle.normal,
-        blurRadius,
-      );
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, blurRadius);
 
     canvas.save();
     canvas.translate(shadowOffset.dx, shadowOffset.dy);
@@ -321,10 +308,7 @@ class _TabPath {
   }
 
   Offset get point1 {
-    return Offset(
-      rectWidth + capsuleWidth,
-      height / 2 - curveHeight / 2,
-    );
+    return Offset(rectWidth + capsuleWidth, height / 2 - curveHeight / 2);
   }
 
   Offset get point2 {
@@ -335,10 +319,7 @@ class _TabPath {
   }
 
   Offset get point3 {
-    return Offset(
-      rectWidth + capsuleWidth + curveWidth,
-      height / 2,
-    );
+    return Offset(rectWidth + capsuleWidth + curveWidth, height / 2);
   }
 
   Offset get point4 {
@@ -349,10 +330,7 @@ class _TabPath {
   }
 
   Offset get point5 {
-    return Offset(
-      rectWidth + capsuleWidth,
-      height / 2 + curveHeight / 2,
-    );
+    return Offset(rectWidth + capsuleWidth, height / 2 + curveHeight / 2);
   }
 
   double get _verticalControlLength {
@@ -419,10 +397,7 @@ class _TabPath {
         Offset(rectWidth + capsuleWidth, capsuleWidth),
         radius: Radius.circular(capsuleWidth),
       )
-      ..lineTo(
-        rectWidth + capsuleWidth,
-        height / 2 - curveHeight / 2,
-      )
+      ..lineTo(rectWidth + capsuleWidth, height / 2 - curveHeight / 2)
       ..cubicTo(
         firstControlPoint1.dx,
         firstControlPoint1.dy,
@@ -455,10 +430,7 @@ class _TabPath {
         point5.dx,
         point5.dy,
       )
-      ..lineTo(
-        rectWidth + capsuleWidth,
-        height - capsuleWidth,
-      )
+      ..lineTo(rectWidth + capsuleWidth, height - capsuleWidth)
       ..arcToPoint(
         Offset(rectWidth, height),
         radius: Radius.circular(capsuleWidth),

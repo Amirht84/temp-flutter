@@ -90,27 +90,28 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      HomePage(
-        modeViewModel: _modeViewModel,
-        isDisabled: !_appShellViewModel.isConnected,
-      ),
+      // HomePage(
+      //   modeViewModel: _modeViewModel,
+      //   isDisabled: !_appShellViewModel.isConnected,
+      // ),
       PlayPage(
+        repo: _repo,
         modeViewModel: _modeViewModel,
         isDisabled: !_appShellViewModel.isConnected,
       ),
-      SmartPage(
-        modeViewModel: _modeViewModel,
-        isDisabled: !_appShellViewModel.isConnected,
-      ),
+      // SmartPage(
+      //   modeViewModel: _modeViewModel,
+      //   isDisabled: !_appShellViewModel.isConnected,
+      // ),
       ManualPage(
         repo: _repo,
         isDisabled: !_appShellViewModel.isConnected,
         modeViewModel: _modeViewModel,
       ),
-      ScenarioPage(
-        modeViewModel: _modeViewModel,
-        isDisabled: !_appShellViewModel.isConnected,
-      ),
+      // ScenarioPage(
+      //   modeViewModel: _modeViewModel,
+      //   isDisabled: !_appShellViewModel.isConnected,
+      // ),
     ];
     return Scaffold(
       backgroundColor: Palet.backGround,

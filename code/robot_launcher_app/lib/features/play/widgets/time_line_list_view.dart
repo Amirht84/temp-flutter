@@ -4,42 +4,45 @@ import 'package:robot_launcher_app/shared/constants/themes.dart';
 import 'package:robot_launcher_app/shared/widgets/buttons.dart';
 import 'package:robot_launcher_app/shared/widgets/texts.dart';
 
-class TimeLineListView extends StatefulWidget {
-  const TimeLineListView({super.key, required this.viewModel});
+class TimeLineListView extends StatelessWidget {
+  const TimeLineListView({
+    super.key,
+    required this.viewModel,
+    required this.onShotSelected,
+  });
+
   final ScenarioBuilderViewModel viewModel;
+  final ValueChanged<int> onShotSelected;
 
-  @override
-  State<StatefulWidget> createState() => _TimeLineListViewState();
-}
-
-class _TimeLineListViewState extends State<TimeLineListView> {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisSize: .min,
+      mainAxisSize: MainAxisSize.min,
       children: [
         TitleText('Time Line'),
         SizedBox(
           height: 60,
           child: ListView.builder(
-            scrollDirection: .horizontal,
-            itemCount: widget.viewModel.shotsCount,
+            scrollDirection: Axis.horizontal,
+            itemCount: viewModel.shotsCount,
             itemBuilder: (context, index) {
               return Row(
-                mainAxisSize: .min,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   TimeLineEntry(
-                    shot: widget.viewModel.shots[index] as AutoShot,
-                    isSelected: index == widget.viewModel.shotIndex,
-                    onSelect: () =>
-                        setState(() => widget.viewModel.changeIndex(index)),
+                    shot: viewModel.shots[index],
+                    isSelected: index == viewModel.shotIndex,
+                    index: index,
+                    onSelect: () => onShotSelected(index),
                   ),
-                  if (index == widget.viewModel.shotsCount - 1)
+                  if (index == viewModel.shotsCount - 1)
                     WhiteBobble(
                       firstDesc: 'New',
-                      secondDesc: "+",
-                      onPressed: () =>
-                          setState(() => widget.viewModel.addNewShotToEnd()),
+                      secondDesc: '+',
+                      onPressed: () {
+                        viewModel.addNewShotToEnd();
+                        onShotSelected(viewModel.shotIndex);
+                      },
                     ),
                 ],
               );
@@ -55,30 +58,43 @@ class TimeLineEntry extends StatelessWidget {
   const TimeLineEntry({
     super.key,
     required this.shot,
+    required this.index,
     required this.isSelected,
     required this.onSelect,
   });
-  final AutoShot shot;
+
+  final ScenarioShot shot;
+  final int index;
   final bool isSelected;
   final VoidCallback onSelect;
 
   @override
   Widget build(BuildContext context) {
+    final firstDesc = switch (shot) {
+      AutoShot autoShot => 'Zone ${autoShot.zone}',
+      ManualShot() => 'Manual',
+    };
+
+    final secondDesc = switch (shot) {
+      AutoShot autoShot => '${autoShot.spin}',
+      ManualShot() => '#$index',
+    };
+
     return Row(
-      mainAxisSize: .min,
+      mainAxisSize: MainAxisSize.min,
       children: [
         isSelected
             ? GreenBobble(
-                firstDesc: 'Zone ${shot.zone}',
-                secondDesc: '${shot.spin}',
+                firstDesc: firstDesc,
+                secondDesc: secondDesc,
                 onPressed: onSelect,
               )
             : WhiteBobble(
-                firstDesc: 'Zone ${shot.zone}',
-                secondDesc: '${shot.spin}',
+                firstDesc: firstDesc,
+                secondDesc: secondDesc,
                 onPressed: onSelect,
               ),
-        _TimeDiff(shot.delay),
+        _TimeDiff(shot.delay.toInt()),
       ],
     );
   }
@@ -86,6 +102,7 @@ class TimeLineEntry extends StatelessWidget {
 
 class _TimeDiff extends StatelessWidget {
   const _TimeDiff(this.time);
+
   final int time;
 
   @override
@@ -93,7 +110,7 @@ class _TimeDiff extends StatelessWidget {
     return SizedBox(
       width: 40,
       child: Column(
-        mainAxisSize: .min,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Divider(),
           Text('${time}s', style: TextStyle(color: Palet.secondaryText)),

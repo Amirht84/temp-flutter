@@ -15,7 +15,6 @@ class TennisCourtCard extends StatelessWidget {
   AutoShot get _shot => viewModel.shot as AutoShot;
   @override
   Widget build(BuildContext context) {
-
     return AppCard(
       child: TennisCourt(
         selectedId: _shot.zone,

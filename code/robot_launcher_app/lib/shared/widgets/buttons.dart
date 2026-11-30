@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:robot_launcher_app/shared/constants/themes.dart';
 import 'package:robot_launcher_app/shared/widgets/tab.dart';
+import 'dividers.dart';
 
 enum Mode { normal, selection }
 
@@ -39,6 +40,7 @@ class GreenButton extends StatelessWidget {
         .normal => .normal,
         .selection => .selection,
       },
+      isPathNull: iconPath == null,
       borderColor: hasBorder ? Palet.border : null,
       child: _ButtonContext(
         text: text,
@@ -111,6 +113,7 @@ class RedButton extends StatelessWidget {
         .normal => .normal,
         .selection => .selection,
       },
+      isPathNull: iconPath == null,
       child: _ButtonContext(
         text: text,
         iconPath: iconPath,
@@ -152,6 +155,7 @@ class WhiteButton extends StatelessWidget {
         .normal => .normal,
         .selection => .selection,
       },
+      isPathNull: iconPath == null,
       child: _ButtonContext(
         text: text,
         iconPath: iconPath,
@@ -238,6 +242,7 @@ class _ActionButton extends StatelessWidget {
     required this.shadowColor,
     required this.mode,
     required this.child,
+    this.isPathNull = false,
   });
 
   final VoidCallback onPressed;
@@ -248,6 +253,7 @@ class _ActionButton extends StatelessWidget {
   final Color? borderColor;
   final _Mode mode;
   final Widget child;
+  final bool isPathNull;
 
   @override
   Widget build(BuildContext context) {
@@ -263,7 +269,7 @@ class _ActionButton extends StatelessWidget {
                 : null,
             height: switch (mode) {
               .normal => Dimensions.buttonNormalHeight,
-              .selection => Dimensions.buttonSelectionHeight,
+              .selection => isPathNull ? 50 : Dimensions.buttonSelectionHeight,
               .entry => Dimensions.buttonEntryHeight,
               .bobble => null,
             },
@@ -305,6 +311,7 @@ class _ActionButton extends StatelessWidget {
 const double bobbleVerticalPadding = 5;
 const double bobbleHorizonPadding = 5;
 const double bobbleFontSize = 12.5;
+
 class _BobbleContext extends StatelessWidget {
   const _BobbleContext({
     required this.firstDesc,
@@ -328,11 +335,19 @@ class _BobbleContext extends StatelessWidget {
         children: [
           Text(
             firstDesc,
-            style: TextStyle(color: contextColor, fontWeight: .bold, fontSize: bobbleFontSize),
+            style: TextStyle(
+              color: contextColor,
+              fontWeight: .bold,
+              fontSize: bobbleFontSize,
+            ),
           ),
           Text(
             secondDesc,
-            style: TextStyle(color: contextColor, fontWeight: .bold, fontSize: bobbleFontSize),
+            style: TextStyle(
+              color: contextColor,
+              fontWeight: .bold,
+              fontSize: bobbleFontSize,
+            ),
           ),
         ],
       ),
@@ -431,17 +446,125 @@ class _ButtonContext extends StatelessWidget {
                 color: color,
                 fontWeight: switch (mode) {
                   .normal => FontWeight.bold,
-                  .selection => FontWeight.normal,
+                  .selection => iconPath == null ?
+                    FontWeight.bold : FontWeight.normal,
                 },
                 fontSize: switch (mode) {
                   .normal => Dimensions.buttonNormalFontSize,
-                  .selection => Dimensions.buttonSelectionFontSize,
+                  .selection => iconPath == null ?
+                    Dimensions.buttonNormalFontSize : Dimensions.buttonSelectionFontSize,
                 },
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class SelectionMother extends StatelessWidget {
+  const SelectionMother({
+    super.key,
+    required this.children,
+    required this.selectedIndex,
+    required this.onToggle,
+    this.isDisabled = false,
+  });
+
+  final List<SelectionOption> children;
+  final int selectedIndex;
+  final ValueChanged<int> onToggle;
+  final bool isDisabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            for (int i = 0; i < children.length; i++) ...[
+              if (i > 0) EmptyDivider(isVertical: true),
+              children[i].buildOption(
+                index: i,
+                selectedIndex: selectedIndex,
+                onToggle: onToggle,
+                isDisabled: isDisabled,
+              ),
+            ],
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class SelectionOption extends StatelessWidget {
+  const SelectionOption({
+    super.key,
+    required this.text,
+    this.iconPath,
+  });
+
+  final String text;
+  final String? iconPath;
+
+  Widget buildOption({
+    required int index,
+    required int selectedIndex,
+    required ValueChanged<int> onToggle,
+    required bool isDisabled,
+  }) {
+    return _SelectionButton(
+      text: text,
+      iconPath: iconPath,
+      isSelected: index == selectedIndex,
+      onPressed: () => onToggle(index),
+      isDisabled: isDisabled,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox.shrink();
+  }
+}
+
+class _SelectionButton extends StatelessWidget {
+  const _SelectionButton({
+    required this.text,
+    required this.isSelected,
+    required this.onPressed,
+    required this.iconPath,
+    this.isDisabled = false,
+  });
+  final String text;
+  final bool isSelected;
+  final VoidCallback onPressed;
+  final String? iconPath;
+  final bool isDisabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: isSelected || isDisabled
+          ? GreenButton(
+              text: text,
+              isDisabled: isDisabled,
+              onPressed: onPressed,
+              hasShadow: false,
+              mode: .selection,
+              iconPath: iconPath,
+            )
+          : WhiteButton(
+              text: text,
+              isDisabled: isDisabled,
+              onPressed: onPressed,
+              hasShadow: false,
+              mode: .selection,
+              iconPath: iconPath,
+            ),
     );
   }
 }

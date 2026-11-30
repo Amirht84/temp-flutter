@@ -51,12 +51,6 @@ class _RotaryKnobCardState extends State<RotaryKnobCard> {
                 minValue: -90,
                 startAngle: -180,
                 sweepAngle: 180,
-                onChangedEnd: widget.isDisabled
-                    ? null
-                    : (newValue) {
-                        widget.onChangedEnd(newValue);
-                        setState(() => value = 0);
-                      },
                 onChanged: widget.isDisabled
                     ? (_) {}
                     : (newValue) {

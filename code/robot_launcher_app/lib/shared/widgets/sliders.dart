@@ -101,7 +101,9 @@ class _Slider extends StatelessWidget {
   final bool isDisabled;
   @override
   Widget build(BuildContext context) {
-    return FractionallySizedBox(
+    return Align(
+      alignment: .center,
+      child: FractionallySizedBox(
       widthFactor: isVertical ? null : Dimensions.valueControlFactor,
       heightFactor: isVertical ? Dimensions.valueControlFactor : null,
 
@@ -147,6 +149,6 @@ class _Slider extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 }

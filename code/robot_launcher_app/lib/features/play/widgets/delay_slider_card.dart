@@ -10,22 +10,19 @@ class DelaySliderCard extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => _DelaySliderCardState();
 }
+
 class _DelaySliderCardState extends State<DelaySliderCard> {
   late double _value;
 
   @override
   void initState() {
     super.initState();
-    _value = widget.viewModel.shot.delay.toDouble();
+    _value = widget.viewModel.shot.delay;
     widget.viewModel.addListener(_onViewModelChanged);
   }
 
   void _onViewModelChanged() {
-    final newValue = widget.viewModel.shot.delay.toDouble();
-
-    if (_value != newValue) {
-      setState(() => _value = newValue);
-    }
+    _value = widget.viewModel.shot.delay;
   }
 
   @override
@@ -47,7 +44,8 @@ class _DelaySliderCardState extends State<DelaySliderCard> {
               title: 'Delay',
               onChangedEnd: (delay) {
                 _value = delay;
-                widget.viewModel.editAutoShot(delay: delay.toInt());},
+                widget.viewModel.editShot(delay);
+              },
               mode: .titleHorizon,
               unit: 's',
               onChanged: (newValue) => setState(() => _value = newValue),

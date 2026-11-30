@@ -42,7 +42,7 @@ class _IdlePageState extends State<IdlePage> {
   @override
   void initState() {
     _scenarioViewModel = ScenarioBuilderViewModel();
-    _scenarioViewModel.addListener(() => setState((){}));
+    _scenarioViewModel.addListener(() => setState(() {}));
     _selectedTab = null;
     super.initState();
   }
@@ -99,29 +99,26 @@ class _IdlePageState extends State<IdlePage> {
                         isSelected: _selectedTab == .left,
                         icon: Icons.smart_toy_sharp,
                         onPressed: () => _onTabPressed(.left),
-                        child: Column( children: [
-                          Text('Play With AI', style: TextStyle(fontWeight: .bold,fontSize: 20),),
-                          HorizonDivider(),
-                          Expanded(child: Column(
-                          mainAxisAlignment: .spaceBetween,
+                        child: Column(
                           children: [
-                            RedButton(
-
-                              text: 'Hard',
-                              onPressed: () {},
+                            Text(
+                              'Play With AI',
+                              style: TextStyle(fontWeight: .bold, fontSize: 20),
                             ),
-                            WhiteButton(
-                              text: 'Medium',
-                              onPressed: () {},
+                            HorizonDivider(),
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: .spaceBetween,
+                                children: [
+                                  RedButton(text: 'Hard', onPressed: () {}),
+                                  WhiteButton(text: 'Medium', onPressed: () {}),
+                                  GreenButton(text: 'Easy', onPressed: () {}),
+                                ],
+                              ),
                             ),
-                            GreenButton(
-                              text: 'Easy',
-                              onPressed: (){},
-                            )
+                            HorizonDivider(),
                           ],
-                        ),),
-                        HorizonDivider(),
-                        ])
+                        ),
                       ),
                     ),
                     Positioned(
@@ -149,7 +146,10 @@ class _IdlePageState extends State<IdlePage> {
                 ),
                 child: Column(
                   children: [
-                    SpinCard(isDisabled: isDisabled, viewModel: _scenarioViewModel,),
+                    SpinCard(
+                      isDisabled: isDisabled,
+                      viewModel: _scenarioViewModel,
+                    ),
                     EmptyDivider(),
                     GreenButton(
                       isDisabled: isDisabled,

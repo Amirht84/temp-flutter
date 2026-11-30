@@ -48,33 +48,35 @@ class _ManualPageState extends State<ManualPage> {
             isDisabled: widget.isDisabled,
           );
 
-    return SingleChildScrollView(child: Padding(
-      padding: EdgeInsets.all(Dimensions.bodyPadding),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          SlidersPartison(
-            manualViewModel: _manualViewModel,
-            isDisabled: isDisabled,
-          ),
-          EmptyDivider(),
-          SizedBox(
-            height: 200, 
-            child: RotaryCard(
+    return SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.all(Dimensions.bodyPadding),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            SlidersPartison(
               manualViewModel: _manualViewModel,
               isDisabled: isDisabled,
             ),
-          ),
-          EmptyDivider(),
-          GreenButton(
-            isDisabled: isDisabled,
-            iconPath: AppAssets.tennisBall,
-            text: "Launch!",
-            onPressed: () => _manualViewModel.launch(),
-          ),
-          stopButton,
-        ],
+            EmptyDivider(),
+            SizedBox(
+              height: 200,
+              child: RotaryCard(
+                manualViewModel: _manualViewModel,
+                isDisabled: isDisabled,
+              ),
+            ),
+            EmptyDivider(),
+            GreenButton(
+              isDisabled: isDisabled,
+              iconPath: AppAssets.tennisBall,
+              text: "Launch!",
+              onPressed: () => _manualViewModel.launch(),
+            ),
+            stopButton,
+          ],
+        ),
       ),
-    ));
+    );
   }
 }

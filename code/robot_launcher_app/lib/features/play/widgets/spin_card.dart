@@ -7,10 +7,10 @@ import 'package:robot_launcher_app/shared/widgets/dividers.dart';
 import 'package:robot_launcher_app/shared/widgets/texts.dart';
 
 enum SpinType {
-  flat,
-  topSpin,
-  slice,
-  kick;
+  flat(0),
+  topSpin(1),
+  slice(2),
+  kick(3);
 
   @override
   String toString() {
@@ -21,14 +21,13 @@ enum SpinType {
       .kick => 'Kick',
     };
   }
+
+  final int value;
+  const SpinType(this.value);
 }
 
 class SpinCard extends StatefulWidget {
-  const SpinCard({
-    super.key,
-    this.isDisabled = false,
-    required this.viewModel,
-  });
+  const SpinCard({super.key, this.isDisabled = false, required this.viewModel});
   final bool isDisabled;
   final ScenarioBuilderViewModel viewModel;
   @override
@@ -37,11 +36,10 @@ class SpinCard extends StatefulWidget {
 
 class _SpinCardState extends State<SpinCard> {
   AutoShot get _shot => widget.viewModel.shot as AutoShot;
-  void _onToggle(SpinType spin) {
+  void _onToggle(int index) {
     setState(() {
-
-      if (_shot.spin != spin) {
-        widget.viewModel.editAutoShot(spin: spin);
+      if (_shot.spin.value != index) {
+        widget.viewModel.editAutoShot(spin: SpinType.values[index]);
       }
     });
   }
@@ -53,92 +51,18 @@ class _SpinCardState extends State<SpinCard> {
         children: [
           TitleText("Spin"),
           EmptyDivider(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+          SelectionMother(
+            selectedIndex: _shot.spin.value,
+            onToggle: _onToggle,
             children: [
-              _SelectionButton(
-                text: "Flat",
-                isSelected: _shot.spin == .flat,
-                onToggleSelection: _onToggle,
-                spin: .flat,
-                iconPath: AppAssets.flat,
-                isDisabled: widget.isDisabled,
-              ),
-              EmptyDivider(isVertical: true),
-              _SelectionButton(
-                text: "TopSpin",
-                isSelected: _shot.spin == .topSpin,
-                onToggleSelection: _onToggle,
-                spin: .topSpin,
-                iconPath: AppAssets.topSpin,
-                isDisabled: widget.isDisabled,
-              ),
-              EmptyDivider(isVertical: true),
-              _SelectionButton(
-                text: "Slice",
-                isSelected: _shot.spin == .slice,
-                onToggleSelection: _onToggle,
-                spin: .slice,
-                iconPath: AppAssets.slice,
-                isDisabled: widget.isDisabled,
-              ),
-              EmptyDivider(isVertical: true),
-              _SelectionButton(
-                text: "Kick",
-                isSelected: _shot.spin == .kick,
-                onToggleSelection: _onToggle,
-                spin: .kick,
-                iconPath: AppAssets.kick,
-                isDisabled: widget.isDisabled,
-              ),
+              SelectionOption(text: "Flat", iconPath: AppAssets.flat),
+              SelectionOption(text: "TopSpin", iconPath: AppAssets.topSpin),
+              SelectionOption(text: "Slice", iconPath: AppAssets.slice),
+              SelectionOption(text: "Kick", iconPath: AppAssets.kick),
             ],
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SelectionButton extends StatelessWidget {
-  const _SelectionButton({
-    required this.text,
-    required this.isSelected,
-    required this.onToggleSelection,
-    required this.spin,
-    required this.iconPath,
-    this.isDisabled = false,
-  });
-  final String text;
-  final bool isSelected;
-  final ValueChanged<SpinType> onToggleSelection;
-  final SpinType spin;
-  final String iconPath;
-  final bool isDisabled;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: isSelected || isDisabled
-          ? GreenButton(
-              text: text,
-              isDisabled: isDisabled,
-              onPressed: () {
-                onToggleSelection(spin);
-              },
-              hasShadow: false,
-              mode: .selection,
-              iconPath: iconPath,
-            )
-          : WhiteButton(
-              text: text,
-              isDisabled: isDisabled,
-              onPressed: () {
-                onToggleSelection(spin);
-              },
-              hasShadow: false,
-              mode: .selection,
-              iconPath: iconPath,
-            ),
     );
   }
 }
