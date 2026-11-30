@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:robot_launcher_app/features/play/scenario_builder_view_model.dart';
 import 'package:robot_launcher_app/shared/widgets/buttons.dart';
 import 'package:robot_launcher_app/shared/widgets/card.dart';
-import 'package:robot_launcher_app/shared/widgets/dividers.dart';
-import 'package:robot_launcher_app/shared/widgets/texts.dart';
 
 class ModeCard extends StatefulWidget {
   const ModeCard({super.key, required this.viewModel});

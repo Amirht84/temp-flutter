@@ -6,10 +6,8 @@ import 'package:robot_launcher_app/features/play/widgets/delay_slider_card.dart'
 import 'package:robot_launcher_app/features/play/widgets/mode_card.dart';
 import 'package:robot_launcher_app/features/play/widgets/motors_card.dart';
 import 'package:robot_launcher_app/features/play/widgets/rotary_card.dart';
-import 'package:robot_launcher_app/features/play/widgets/sliders_partision.dart';
 import 'package:robot_launcher_app/features/play/widgets/spin_card.dart';
 import 'package:robot_launcher_app/features/play/widgets/tennis_court_card.dart';
-import 'package:robot_launcher_app/features/play/widgets/text_field_card.dart';
 import 'package:robot_launcher_app/features/play/widgets/time_line_list_view.dart';
 import 'package:robot_launcher_app/features/play/widgets/vertical_degree_card.dart';
 import 'package:robot_launcher_app/shared/constants/assets.dart';
@@ -17,7 +15,6 @@ import 'package:robot_launcher_app/shared/constants/themes.dart';
 import 'package:robot_launcher_app/shared/widgets/buttons.dart';
 import 'package:robot_launcher_app/shared/widgets/card.dart';
 import 'package:robot_launcher_app/shared/widgets/dividers.dart';
-import 'package:robot_launcher_app/shared/widgets/tab.dart';
 import 'package:robot_launcher_app/features/play/manual_view_model.dart';
 
 // -----------------------------------------------------------------------------
@@ -222,24 +219,11 @@ class AutoPage extends StatefulWidget {
 }
 
 class _AutoPageState extends State<AutoPage> {
-  Position? _selectedTab;
 
-  void _onTabPressed(Position position) {
-    setState(() {
-      _selectedTab = _selectedTab == position ? null : position;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: _selectedTab == null,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && _selectedTab != null) {
-          setState(() => _selectedTab = null);
-        }
-      },
-      child: Padding(
+    return Padding(
         padding: const EdgeInsets.only(top: scenarioPageTopPadding),
         child: Column(
           children: [
@@ -256,56 +240,7 @@ class _AutoPageState extends State<AutoPage> {
                     ),
                   ),
 
-                  // Positioned(
-                  //   right: 0,
-                  //   top: 0,
-                  //   bottom: 0,
-                  //   child: AppTab(
-                  //     position: Position.right,
-                  //     isSelected: _selectedTab == Position.right,
-                  //     icon: Icons.build,
-                  //     onPressed: () => _onTabPressed(Position.right),
-                  //     child: Padding(
-                  //       padding: const EdgeInsets.symmetric(
-                  //         vertical: tabContentVerticalPadding,
-                  //       ),
-                  //       child: Column(
-                  //         children: [
-                  //           WhiteButton(
-                  //             text: 'Manual Shot',
-                  //             onPressed: widget.onManualPressed,
-                  //           ),
-                  //           const Expanded(
-                  //             child: Center(
-                  //               child: Text('more gadgets will be here'),
-                  //             ),
-                  //           ),
-                  //         ],
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
 
-                  // Positioned(
-                  //   left: 0,
-                  //   top: 0,
-                  //   bottom: 0,
-                  //   child: AppTab(
-                  //     position: Position.left,
-                  //     isSelected: _selectedTab == Position.left,
-                  //     icon: Icons.file_copy,
-                  //     onPressed: () => _onTabPressed(Position.left),
-                  //     child: Column(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  //       children: [
-                  //         TextFieldCard(),
-                  //         WhiteButton(text: 'Draft', onPressed: () {}),
-                  //         GreenButton(text: 'Save', onPressed: () {}),
-                  //         RedButton(text: 'Delete', onPressed: () {}),
-                  //       ],
-                  //     ),
-                  //   ),
-                  // ),
                 ],
               ),
             ),
@@ -318,7 +253,6 @@ class _AutoPageState extends State<AutoPage> {
             ),
           ],
         ),
-      ),
     );
   }
 }
