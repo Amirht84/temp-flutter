@@ -1,7 +1,9 @@
+
 import 'package:flutter/material.dart';
+
 import 'package:robot_launcher_app/features/app_shell/mode_view_model.dart';
-import 'package:robot_launcher_app/features/play/play_view_model.dart';
-import 'package:robot_launcher_app/features/play/scenario_builder_view_model.dart';
+import 'package:robot_launcher_app/features/play/idle_view_model.dart';
+import 'package:robot_launcher_app/features/play/widgets/auto_view_model.dart';
 import 'package:robot_launcher_app/features/play/widgets/scenarios_list_view.dart';
 import 'package:robot_launcher_app/features/play/widgets/spin_card.dart';
 import 'package:robot_launcher_app/features/play/widgets/tennis_court_card.dart';
@@ -17,52 +19,77 @@ class IdlePage extends StatefulWidget {
     this.isDisabled = false,
     required this.modeViewModel,
     required this.onNewPressed,
+    required this.onScenarioPressed,
+    required this.onEditPressed,
+    required this.onDeletePressed,
+    required this.idleViewModel,
+    required this.autoViewModel,
   });
+
   final bool isDisabled;
+
   final ModeViewModel modeViewModel;
+
   final VoidCallback onNewPressed;
+  final ValueChanged<String> onScenarioPressed;
+  final ValueChanged<String> onEditPressed;
+  final ValueChanged<String> onDeletePressed;
+
+  final IdleViewModel idleViewModel;
+  final AutoViewModel autoViewModel;
+
   @override
-  State<StatefulWidget> createState() => _IdlePageState();
+  State<IdlePage> createState() => _IdlePageState();
 }
 
 class _IdlePageState extends State<IdlePage> {
-  late Position? _selectedTab;
-  void _onTabPressed(Position position) {
-    setState(() {
-      if (_selectedTab == position) {
-        _selectedTab = null;
-      } else {
-        _selectedTab = position;
-      }
-    });
-  }
-
-  late ScenarioBuilderViewModel _scenarioViewModel;
+  Position? _selectedTab;
 
   @override
   void initState() {
-    _scenarioViewModel = ScenarioBuilderViewModel();
-    _scenarioViewModel.addListener(() => setState(() {}));
-    _selectedTab = null;
     super.initState();
+    widget.idleViewModel.loadScenarios();
+  }
+
+  void _onTabPressed(Position position) {
+    final isOpening = _selectedTab != position;
+
+    setState(() {
+      _selectedTab = isOpening ? position : null;
+    });
+
+    if (isOpening) {
+      widget.modeViewModel.setPage(
+        position == Position.right
+            ? PageState.scenario
+            : PageState.smart,
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDisabled = widget.isDisabled || widget.modeViewModel.isStopped;
+    final isDisabled =
+        widget.isDisabled || widget.modeViewModel.isStopped;
+
     final stopButton = widget.modeViewModel.isStopped
         ? GreenButton(
             iconPath: AppAssets.start,
-            onPressed: () => setState(widget.modeViewModel.switchStop),
+            onPressed: () {
+              setState(widget.modeViewModel.switchStop);
+            },
             text: 'Start',
             isDisabled: widget.isDisabled,
           )
         : RedButton(
             text: 'Stop',
-            onPressed: () => setState(widget.modeViewModel.switchStop),
+            onPressed: () {
+              setState(widget.modeViewModel.switchStop);
+            },
             iconPath: AppAssets.stop,
             isDisabled: widget.isDisabled,
           );
+
     return PopScope(
       canPop: _selectedTab == null,
       onPopInvokedWithResult: (didPop, result) {
@@ -72,7 +99,9 @@ class _IdlePageState extends State<IdlePage> {
       },
       child: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: Dimensions.bodyPadding),
+          padding: EdgeInsets.symmetric(
+            vertical: Dimensions.bodyPadding,
+          ),
           child: Column(
             children: [
               SizedBox(
@@ -85,11 +114,12 @@ class _IdlePageState extends State<IdlePage> {
                       child: SizedBox(
                         width: 300,
                         child: TennisCourtCard(
+                          autoViewModel: widget.autoViewModel,
                           isDisabled: isDisabled,
-                          viewModel: _scenarioViewModel,
                         ),
                       ),
                     ),
+
                     Positioned(
                       left: 0,
                       top: 0,
@@ -103,16 +133,30 @@ class _IdlePageState extends State<IdlePage> {
                           children: [
                             Text(
                               'Play With AI',
-                              style: TextStyle(fontWeight: .bold, fontSize: 20),
+                              style: TextStyle(
+                                fontWeight: .bold,
+                                fontSize: 20,
+                              ),
                             ),
                             HorizonDivider(),
                             Expanded(
                               child: Column(
-                                mainAxisAlignment: .spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  RedButton(text: 'Hard', onPressed: () {}),
-                                  WhiteButton(text: 'Medium', onPressed: () {}),
-                                  GreenButton(text: 'Easy', onPressed: () {}),
+                                  Text("coming soon")
+                                  // RedButton(
+                                  //   text: 'Hard',
+                                  //   onPressed: () {},
+                                  // ),
+                                  // WhiteButton(
+                                  //   text: 'Medium',
+                                  //   onPressed: () {},
+                                  // ),
+                                  // GreenButton(
+                                  //   text: 'Easy',
+                                  //   onPressed: () {},
+                                  // ),
                                 ],
                               ),
                             ),
@@ -121,6 +165,7 @@ class _IdlePageState extends State<IdlePage> {
                         ),
                       ),
                     ),
+
                     Positioned(
                       right: 0,
                       top: 0,
@@ -130,16 +175,78 @@ class _IdlePageState extends State<IdlePage> {
                         isSelected: _selectedTab == .right,
                         onPressed: () => _onTabPressed(.right),
                         icon: Icons.account_tree,
-                        child: ScenariosListView(
-                          scenarios: scenarios,
-                          onNewPressed: widget.onNewPressed,
+                        child: Column(
+                          children: [
+                            // GreenButton(
+                            //   iconPath: AppAssets.random,
+                            //   text: widget.modeViewModel.isRandom
+                            //       ? 'Normal'
+                            //       : 'Random',
+                            //   isDisabled: widget.isDisabled ||
+                            //       widget.modeViewModel.isStopped,
+                            //   onPressed: () {
+                            //     setState(
+                            //       widget.modeViewModel.switchRandom,
+                            //     );
+                            //   },
+                            // ),
+
+                            // EmptyDivider(),
+
+                            Expanded(
+                              child: AnimatedBuilder(
+                                animation: widget.idleViewModel,
+                                builder: (context, child) {
+                                  final viewModel =
+                                      widget.idleViewModel;
+
+                                  if (viewModel.isLoading) {
+                                    return const Center(
+                                      child: CircularProgressIndicator(),
+                                    );
+                                  }
+
+                                  if (viewModel.error != null) {
+                                    return const Center(
+                                      child: Text(
+                                        'Failed to load scenarios',
+                                      ),
+                                    );
+                                  }
+
+                                  return ScenariosListView(
+                                    scenarios: viewModel.scenarios,
+                                    onNewPressed: widget.onNewPressed,
+                                    isDisabled: isDisabled,
+
+                                    onScenarioPressed: (id) {
+                                      if (isDisabled) return;
+
+                                      widget.modeViewModel
+                                          .setPage(.manual);
+
+                                      widget.onScenarioPressed(id);
+                                    },
+
+                                    onEditPressed:
+                                        widget.onEditPressed,
+
+                                    onDeletePressed:
+                                        widget.onDeletePressed,
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
+
               EmptyDivider(),
+
               Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: Dimensions.bodyPadding,
@@ -148,17 +255,19 @@ class _IdlePageState extends State<IdlePage> {
                   children: [
                     SpinCard(
                       isDisabled: isDisabled,
-                      viewModel: _scenarioViewModel,
                     ),
+
                     EmptyDivider(),
+
                     GreenButton(
                       isDisabled: isDisabled,
                       iconPath: AppAssets.tennisBall,
-                      text: "Launch!",
+                      text: 'Launch!',
                       onPressed: () {
-                        /* to be implemented */
+                        // To be implemented.
                       },
                     ),
+
                     stopButton,
                   ],
                 ),

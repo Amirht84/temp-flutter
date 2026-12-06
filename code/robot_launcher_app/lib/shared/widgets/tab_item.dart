@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:robot_launcher_app/features/play/play_view_model.dart';
+import 'package:robot_launcher_app/features/play/scenario_model.dart';
 import 'package:robot_launcher_app/shared/widgets/buttons.dart';
+
 
 const double tabItemHeight = 50;
 
 class TabItem extends StatelessWidget {
-  const TabItem({super.key, required this.header});
+  const TabItem({
+    super.key,
+    required this.header,
+    required this.onPressed,
+  });
+
   final ScenarioHeader header;
+  final VoidCallback onPressed;
   String _timeFormat(Duration duration) {
     final int minutes = duration.inMinutes;
     final int seconds = duration.inSeconds % 60;
@@ -27,7 +34,7 @@ class TabItem extends StatelessWidget {
       title: header.title,
       firstDesc: 'time: ${_timeFormat(header.duration)}',
       secondDesc: 'shots: ${header.shots}',
-      onPressed: () {},
+      onPressed: onPressed,
     );
   }
 }

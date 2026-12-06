@@ -20,7 +20,7 @@ class RotaryCard extends StatefulWidget {
 }
 
 class _RotaryCardState extends State<RotaryCard> {
-  void _onValueChanged(double val){
+  void _onChangedEnd(double val){
     widget.builderViewModel.editManualShot(horizontalDegree: val);
     widget.manualViewModel.setHorizonAngle(val);
   }
@@ -29,12 +29,12 @@ class _RotaryCardState extends State<RotaryCard> {
     return AppCard(
       child: RotaryKnobCard(
               title: "Horizontal Degree",
-              minValue: -90,
-              maxValue: 90,
+              minValue: -45,
+              maxValue: 45,
               unit: Units.degree,
               isDisabled: widget.isDisabled,
-              onChanged: _onValueChanged,
-              onChangedEnd:(value) {},
+              onChanged: (_){},
+              onChangedEnd: _onChangedEnd,
             ),
     );
   }

@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:robot_launcher_app/shared/widgets/texts.dart';
 import 'package:rotary_knob/rotary_knob.dart';
@@ -6,6 +7,7 @@ import 'package:robot_launcher_app/shared/constants/themes.dart';
 class RotaryKnobCard extends StatefulWidget {
   const RotaryKnobCard({
     super.key,
+    this.value,
     required this.title,
     required this.minValue,
     required this.maxValue,
@@ -22,6 +24,8 @@ class RotaryKnobCard extends StatefulWidget {
   final bool isDisabled;
   final ValueChanged<double> onChanged;
   final ValueChanged<double> onChangedEnd;
+  final double? value;
+
   @override
   State<StatefulWidget> createState() => _RotaryKnobCardState();
 }
@@ -31,8 +35,8 @@ class _RotaryKnobCardState extends State<RotaryKnobCard> {
 
   @override
   void initState() {
-    value = (widget.maxValue + widget.minValue) / 2;
     super.initState();
+    value = widget.value ?? (widget.minValue + widget.maxValue) / 2;
   }
 
   @override
@@ -43,42 +47,68 @@ class _RotaryKnobCardState extends State<RotaryKnobCard> {
         children: [
           TitleText(widget.title),
           Expanded(
-            child: FractionallySizedBox(
-              widthFactor: 0.9,
-              child: RotaryKnob(
-                value: value,
-                maxValue: 90,
-                minValue: -90,
-                startAngle: -180,
-                sweepAngle: 180,
-                onChanged: widget.isDisabled
-                    ? (_) {}
-                    : (newValue) {
-                        widget.onChanged(newValue);
-                        setState(() => value = newValue);
-                      },
-                style: RotaryKnobStyle(
-                  normal: RotaryKnobAppearance(
-                    shadowBlurRadius: 1,
-                    majorDivisions: 4,
-                    minorDivisions: 15,
-                    indicatorColor: widget.isDisabled
-                        ? Palet.disabled
-                        : Palet.primaryAccent,
-                    boundryColor: widget.isDisabled
-                        ? Palet.disabled
-                        : Palet.primaryAccent,
-                  ),
-                  pressed: RotaryKnobAppearance(
-                    shadowBlurRadius: widget.isDisabled ? 1 : 10,
-                    majorDivisions: 4,
-                    minorDivisions: 15,
-                    indicatorColor: widget.isDisabled
-                        ? Palet.disabled
-                        : Palet.primaryAccent,
-                    boundryColor: widget.isDisabled
-                        ? Palet.disabled
-                        : Palet.primaryAccent,
+            child: Center(
+              child: FractionallySizedBox(
+                widthFactor: 0.9,
+                heightFactor: 1,
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: RotaryKnob(
+                          value: value,
+                          maxValue: widget.maxValue,
+                          minValue: widget.minValue,
+                          startAngle: -145,
+                          sweepAngle: 110,
+                          onChangedEnd: widget.onChangedEnd,
+                          onChanged: widget.isDisabled
+                              ? (_) {}
+                              : (newValue) {
+                                  widget.onChanged(newValue);
+                                  setState(() => value = newValue);
+                                },
+                          style: RotaryKnobStyle(
+                            normal: RotaryKnobAppearance(
+                              innerCircleFactor: 0.3,
+                              shadowBlurRadius: 1,
+                              majorDivisions: 2,
+                              minorDivisions: 10,
+                              indicatorColor: widget.isDisabled
+                                  ? Palet.disabled
+                                  : Palet.primaryAccent,
+                              boundryColor: widget.isDisabled
+                                  ? Palet.disabled
+                                  : Palet.primaryAccent,
+                            ),
+                            pressed: RotaryKnobAppearance(
+                              innerCircleFactor: 0.3,
+                              shadowBlurRadius: widget.isDisabled ? 1 : 10,
+                              majorDivisions: 2,
+                              minorDivisions: 10,
+                              indicatorColor: widget.isDisabled
+                                  ? Palet.disabled
+                                  : Palet.primaryAccent,
+                              boundryColor: widget.isDisabled
+                                  ? Palet.disabled
+                                  : Palet.primaryAccent,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Center(
+                        child: IgnorePointer(
+                          child: Text(
+                            '${value.toStringAsFixed(0)} ${widget.unit}',
+style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+  fontSize: (Theme.of(context).textTheme.headlineMedium?.fontSize ?? 24) / (5/3),
+  fontWeight: .bold,
+),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

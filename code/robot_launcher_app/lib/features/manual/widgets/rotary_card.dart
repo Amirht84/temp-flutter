@@ -39,15 +39,13 @@ class _RotaryCardState extends State<RotaryCard> {
             flex: 1,
             child: RotaryKnobCard(
               title: "Horizontal Degree",
-              minValue: -90,
-              maxValue: 90,
+              minValue: -45,
+              maxValue: 45,
               unit: Units.degree,
               isDisabled: widget.isDisabled,
-              onChanged: (value) {
+              onChanged: (value) {},
+              onChangedEnd: (value) {
                 widget.manualViewModel.setHorizonAngle(value);
-              },
-              onChangedEnd: (_) {
-                widget.manualViewModel.setHorizonAngle(0);
               },
             ),
           ),

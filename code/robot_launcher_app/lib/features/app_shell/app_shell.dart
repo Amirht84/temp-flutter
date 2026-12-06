@@ -26,16 +26,16 @@ class _MainPageState extends State<MainPage> {
 
   PageState get _pageState {
     switch (currentIndex) {
+//      case 0:
+//        return .home;
       case 0:
-        return .home;
-      case 1:
         return .play;
-      case 2:
-        return .smart;
-      case 3:
+//      case 2:
+//        return .smart;
+      case 1:
         return .manual;
-      case 4:
-        return .scenario;
+//      case 4:
+//        return .scenario;
       default:
         throw StateError('not expected to be here');
     }
@@ -50,6 +50,7 @@ class _MainPageState extends State<MainPage> {
     _modeViewModel = ModeViewModel(_repo);
     _modeViewModel.addListener(_modeListener);
     _appShellViewModel.addListener(_connectionListener);
+    _modeViewModel.setPage(.play);
     super.initState();
   }
 
@@ -80,6 +81,7 @@ class _MainPageState extends State<MainPage> {
       }
       if (_connectionState == .connected) {
         _modeViewModel.pushMode();
+        print("mode printed");
       }
     });
   }
