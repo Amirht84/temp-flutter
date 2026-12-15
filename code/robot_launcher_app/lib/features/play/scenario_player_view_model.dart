@@ -152,59 +152,54 @@ class ScenarioPlayerViewModel extends ChangeNotifier {
   // ------------------------------------------------------------
   // Scenario execution
   // ------------------------------------------------------------
+Future<void> _playScenario(int runId) async {
+  final scenario = _scenario!;
 
-  Future<void> _playScenario(int runId) async {
-    final scenario = _scenario!;
+  try {
+    for (int repeat = 0; repeat < scenario.repeat; repeat++) {
+      for (int i = 0; i < scenario.shotsCount; i++) {
+        if (!_isCurrentRun(runId)) return;
 
-    try {
-      for (int repeat = 0; repeat < scenario.repeat; repeat++) {
-        for (int i = 0; i < scenario.shotsCount; i++) {
-          if (!_isCurrentRun(runId)) return;
+        await _waitWhilePaused(runId);
+        if (!_isCurrentRun(runId)) return;
 
-          await _waitWhilePaused(runId);
+        _currentShotIndex = i;
+        notifyListeners();
 
-          if (!_isCurrentRun(runId)) return;
+        // 1. Configure current shot.
+        final shot = scenario.getShot(i);
+        await _configureShot(shot);
 
-          _currentShotIndex = i;
-          notifyListeners();
+        if (!_isCurrentRun(runId)) return;
 
-          final shot = scenario.getShot(i);
+        // 2. Wait before shooting.
+        final delay = i == 0 ? 5.0 : scenario.getShot(i - 1).delay;
+        await _waitForDelay(delay, runId);
 
-          // 1. Configure motors and angles.
-          await _configureShot(shot);
+        if (!_isCurrentRun(runId)) return;
 
-          if (!_isCurrentRun(runId)) return;
+        await _waitWhilePaused(runId);
+        if (!_isCurrentRun(runId)) return;
 
-          // 2. Wait for the configured delay.
-          await _waitForDelay(shot.delay, runId);
+        // 3. Shoot.
+        await _repo.shoot();
 
-          if (!_isCurrentRun(runId)) return;
-
-          await _waitWhilePaused(runId);
-
-          if (!_isCurrentRun(runId)) return;
-
-          // 3. Shoot only after the delay.
-          await _repo.shoot();
-
-          if (!_isCurrentRun(runId)) return;
-        }
+        if (!_isCurrentRun(runId)) return;
       }
-
-      if (!_isCurrentRun(runId)) return;
-
-      _status = PlayerStatus.completed;
-      notifyListeners();
-    } catch (e) {
-      if (!_isCurrentRun(runId)) return;
-
-      _status = PlayerStatus.error;
-      _errorMessage = e.toString();
-
-      notifyListeners();
     }
-  }
 
+    if (!_isCurrentRun(runId)) return;
+
+    _status = PlayerStatus.completed;
+    notifyListeners();
+  } catch (e) {
+    if (!_isCurrentRun(runId)) return;
+
+    _status = PlayerStatus.error;
+    _errorMessage = e.toString();
+    notifyListeners();
+  }
+}
   // ------------------------------------------------------------
   // Shot configuration
   // ------------------------------------------------------------

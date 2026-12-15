@@ -131,28 +131,33 @@ class _PlayPageState extends State<PlayPage> {
       _isOpeningPlayer = true;
     });
 
+    ScenarioPlayerViewModel? viewModel;
+    bool enteredScenarioMode = false;
+
     try {
-      final viewModel = await ScenarioPlayerViewModel.create(
+      viewModel = await ScenarioPlayerViewModel.create(
         repo: widget.repo,
         repository: _scenarioRepository,
         scenarioId: scenarioId,
         manualViewModel: _manualViewModel,
       );
 
-      if (!mounted) {
-        viewModel.dispose();
-        return;
-      }
+      if (!mounted) return;
+
+      // The player must use the scenario mode (SEQUENCE/RANDOM), not
+      // the regular Play page mode (MANUAL).
+      widget.modeViewModel.setPage(PageState.scenario);
+      enteredScenarioMode = true;
+      await widget.modeViewModel.pushMode();
 
       await Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => ScenarioPlayerPage(
-            viewModel: viewModel,
+            modeViewModel: widget.modeViewModel,
+            viewModel: viewModel!,
           ),
         ),
       );
-
-      viewModel.dispose();
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -162,6 +167,13 @@ class _PlayPageState extends State<PlayPage> {
         );
       }
     } finally {
+      // Restore the regular Play page mode after leaving the player.
+      if (enteredScenarioMode && mounted) {
+        widget.modeViewModel.setPage(PageState.play);
+      }
+
+      viewModel?.dispose();
+
       if (mounted) {
         setState(() {
           _isOpeningPlayer = false;
