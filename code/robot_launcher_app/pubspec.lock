@@ -546,11 +546,9 @@ packages:
   rotary_knob:
     dependency: "direct main"
     description:
-      path: rotary_knob
-      ref: "v0.1.1"
-      resolved-ref: db03585fa25e05f3f1226ed07a6eb27fc1f6c7ed
-      url: "https://github.com/Amirht84/flutter_rotary_knob.git"
-    source: git
+      path: "../rotary_knob"
+      relative: true
+    source: path
     version: "0.1.0"
   sky_engine:
     dependency: transitive
