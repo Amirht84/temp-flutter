@@ -6,13 +6,15 @@ class JoystickPainter extends CustomPainter {
 
   final JoystickAppearance appearance;
 
+  static double faceRadius(Size size) => size.shortestSide * 0.4;
+
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
 
     final radius = size.shortestSide / 2;
 
-    final mainRadius = radius * 0.8;
+    final mainRadius = faceRadius(size);
     final innerRadius = radius * 0.25;
     final innerBorderRadius = radius * 0.5;
 

@@ -154,6 +154,8 @@ class ScenarioPlayerViewModel extends ChangeNotifier {
   // ------------------------------------------------------------
 Future<void> _playScenario(int runId) async {
   final scenario = _scenario!;
+  // Carry the previous shot’s delay across repeats. Only startup has no predecessor.
+  var delaySeconds = 5.0;
 
   try {
     for (int repeat = 0; repeat < scenario.repeat; repeat++) {
@@ -173,8 +175,7 @@ Future<void> _playScenario(int runId) async {
         if (!_isCurrentRun(runId)) return;
 
         // 2. Wait before shooting.
-        final delay = i == 0 ? 5.0 : scenario.getShot(i - 1).delay;
-        await _waitForDelay(delay, runId);
+        await _waitForDelay(delaySeconds, runId);
 
         if (!_isCurrentRun(runId)) return;
 
@@ -183,6 +184,7 @@ Future<void> _playScenario(int runId) async {
 
         // 3. Shoot.
         await _repo.shoot();
+        delaySeconds = shot.delay;
 
         if (!_isCurrentRun(runId)) return;
       }

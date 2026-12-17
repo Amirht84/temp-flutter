@@ -12,6 +12,10 @@ class RotaryKnobPainter extends CustomPainter {
   final RotaryKnobLayout layout;
   final RotaryKnobAppearance appearance;
 
+  @override
+  bool hitTest(Offset position) =>
+      (position - layout.center).distance <= layout.mainRadius;
+
   Paint get _boundryPaint {
     return Paint()
       ..color = appearance.boundryColor

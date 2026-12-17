@@ -57,6 +57,7 @@ class _RotaryKnobCardState extends State<RotaryKnobCard> {
                     children: [
                       Positioned.fill(
                         child: RotaryKnob(
+                          enabled: !widget.isDisabled,
                           value: value,
                           maxValue: widget.maxValue,
                           minValue: widget.minValue,

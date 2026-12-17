@@ -19,6 +19,9 @@ class AppShellViewModel extends ChangeNotifier {
   StreamSubscription<BleDevice>? _scanSubscription;
   StreamSubscription<bool>? _connectionSubscription;
 
+  int _scanGeneration = 0;
+  Future<void> _stopping = Future.value();
+
   final List<BleDevice> _devices = [];
 
   /// Devices discovered by the most recent scan, in discovery order.
@@ -34,54 +37,79 @@ class AppShellViewModel extends ChangeNotifier {
   /// Starts (or restarts) a scan for nearby robots, clearing any
   /// previously discovered devices first.
   Future<void> startScan() async {
-    await _scanSubscription?.cancel();
-    _devices.clear();
-    errorMessage = null;
-    isScanning = true;
-    notifyListeners();
+    final generation = ++_scanGeneration;
+    bool stale() => generation != _scanGeneration;
 
-    final ready = await _repo.ensurePermissionsAndBluetooth();
-    if (!ready) {
-      isScanning = false;
-      errorMessage =
-          'Bluetooth is off or permissions were denied. Enable Bluetooth '
-          'and grant the requested permissions, then try again.';
+    try {
+      await _stopping;
+      if (stale()) return;
+      await _scanSubscription?.cancel();
+      if (stale()) return;
+      _devices.clear();
+      errorMessage = null;
+      isScanning = true;
       notifyListeners();
-      return;
-    }
 
-    _scanSubscription = _repo.scanForRobots().listen(
-      (device) {
-        final index = _devices.indexWhere((d) => d.id == device.id);
-        if (index >= 0) {
-          _devices[index] = device;
-        } else {
-          _devices.add(device);
-        }
-        notifyListeners();
-      },
-      onError: (Object error) {
+      final ready = await _repo.ensurePermissionsAndBluetooth();
+      if (stale()) return;
+      if (!ready) {
         isScanning = false;
-        errorMessage = 'Scan failed: $error';
+        errorMessage =
+            'Bluetooth is off or permissions were denied. Enable Bluetooth '
+            'and grant the requested permissions, then try again.';
         notifyListeners();
-      },
-      onDone: () {
-        isScanning = false;
-        notifyListeners();
-      },
-    );
+        return;
+      }
+
+      _scanSubscription = _repo.scanForRobots().listen(
+        (device) {
+          if (stale()) return;
+          final index = _devices.indexWhere((d) => d.id == device.id);
+          if (index >= 0) {
+            _devices[index] = device;
+          } else {
+            _devices.add(device);
+          }
+          notifyListeners();
+        },
+        onError: (Object error) {
+          if (!stale()) _scanFailed(error);
+        },
+        onDone: () {
+          if (stale()) return;
+          isScanning = false;
+          notifyListeners();
+        },
+        cancelOnError: true,
+      );
+    } catch (error) {
+      if (!stale()) _scanFailed(error);
+    }
   }
 
-  /// Cancels an in-progress scan, if any.
-  Future<void> stopScan() async {
-    final wasScanning = isScanning;
-    await _scanSubscription?.cancel();
+  void _scanFailed(Object error) {
+    isScanning = false;
+    errorMessage = 'Scan failed: $error';
+    notifyListeners();
+  }
+
+  Future<void> stopScan() {
+    final generation = ++_scanGeneration;
+    final subscription = _scanSubscription;
     _scanSubscription = null;
-    await _repo.stopScan();
-    if (wasScanning) {
-      isScanning = false;
-      notifyListeners();
-    }
+    return _stopping = _stopping.then((_) async {
+      try {
+        await subscription?.cancel();
+        await _repo.stopScan();
+      } catch (error) {
+        if (generation == _scanGeneration) _scanFailed(error);
+        return;
+      }
+      if (generation == _scanGeneration && isScanning) {
+        isScanning = false;
+        notifyListeners();
+      }
+    });
   }
 
   /// Connects to a specific device the user picked from the list.
@@ -118,6 +146,7 @@ class AppShellViewModel extends ChangeNotifier {
 
   @override
   void dispose() {
+    ++_scanGeneration;
     _scanSubscription?.cancel();
     _connectionSubscription?.cancel();
     super.dispose();
